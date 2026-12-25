@@ -1,18 +1,18 @@
 #pragma once
 
+#include "defines.hpp"
 #include "lasm/print_state.hpp"
 #include "types.hpp"
 #include <cstddef>
 #include <cstring>
 
-
 namespace Lasm {
     class OutputStream {
     private:
         static constexpr size_t INITIAL_CAPACITY = 65536;
-        inline int digit_count(u32 x);
-        inline const char* digits2(size_t value);
-        inline const char* hex2(size_t value);
+        LUACDIS_INLINE int digit_count(u32 x);
+        LUACDIS_INLINE const char* digits2(size_t value);
+        LUACDIS_INLINE const char* hex2(size_t value);
 
     public:
         Lasm::PrintState* m_printState = nullptr;

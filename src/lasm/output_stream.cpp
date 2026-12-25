@@ -1,5 +1,6 @@
 #include "lasm/output_stream.hpp"
 #include "clz.hpp"
+#include "defines.hpp"
 #include "dragonbox/dragonbox_to_chars.h"
 #include "int2strt.hpp"
 #include "log.hpp"
@@ -7,7 +8,8 @@
 #include <cstdio>
 #include <cstdlib>
 
-inline int Lasm::OutputStream::digit_count(u32 x) {
+
+LUACDIS_INLINE int Lasm::OutputStream::digit_count(u32 x) {
     // clang-format off
     static u64 table[] = {
      4294967296,    8589934582,   8589934582,   8589934582, 
@@ -23,7 +25,7 @@ inline int Lasm::OutputStream::digit_count(u32 x) {
     return (x + table[CLZ32(x | 1) ^ 31]) >> 32;
 }
 
-inline const char* Lasm::OutputStream::digits2(size_t value) {
+LUACDIS_INLINE const char* Lasm::OutputStream::digits2(size_t value) {
     // clang-format off
     alignas(2) static const char data[] = 
     "0001020304050607080910111213141516171819"
@@ -35,7 +37,7 @@ inline const char* Lasm::OutputStream::digits2(size_t value) {
     return &data[value * 2];
 }
 
-inline const char* Lasm::OutputStream::hex2(size_t value) {
+LUACDIS_INLINE const char* Lasm::OutputStream::hex2(size_t value) {
     // clang-format off
     alignas(2) static const char data[] = 
     "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F"

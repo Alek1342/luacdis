@@ -2,6 +2,7 @@
 #include "lasm/output_stream.hpp"
 #include "log.hpp"
 #include "luac/input_stream.hpp"
+#include <algorithm>
 #include <cstring>
 
 void Luac::Header::load(Luac::InputStream* stream) {
@@ -26,14 +27,7 @@ void Luac::Header::load(Luac::InputStream* stream) {
     this->m_sizeofLuaNumber = stream->getByte();
 
     u8 nf = stream->getByte();
-    bool nfisvalid = false;
-    for (size_t i = 0; i < Header::allowedNumberFormatsLength; i++) {
-        if (nf == Header::allowedNumberFormats[i]) {
-            nfisvalid = true;
-            break;
-        }
-    }
-    if (!nfisvalid) {
+    if (std::find(std::begin(validNumberFormats), std::end(validNumberFormats), nf) == std::end(validNumberFormats)) {
         LOGF("Invalid number format");
     }
     this->m_numberFormat = nf;

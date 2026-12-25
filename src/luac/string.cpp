@@ -24,7 +24,7 @@ void Luac::String::init(u8* bytes, size_t size, u32 unused) {
 
 Luac::String::~String() {
     if (m_bytes) {
-        std::free(m_bytes);
+        free(m_bytes);
     }
 }
 

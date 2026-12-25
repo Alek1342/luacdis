@@ -7,10 +7,9 @@ namespace Luac {
     class InputStream;
     class Header {
     public:
-        static constexpr u8 expectedSignature[4] = {0x1B, 'L', 'u', 'a'};
-        static constexpr u8 expectedTail[6] = {0x19, 0x93, 0x0D, 0x0A, 0x1A, 0x0A};
-        static constexpr u8 allowedNumberFormats[3] = {0x00, 0x01, 0x04};
-        static constexpr size_t allowedNumberFormatsLength = sizeof(allowedNumberFormats);
+        static constexpr u8 expectedSignature[] = {0x1B, 'L', 'u', 'a'};
+        static constexpr u8 expectedTail[] = {0x19, 0x93, 0x0D, 0x0A, 0x1A, 0x0A};
+        static constexpr u8 validNumberFormats[] = {0x00, 0x01, 0x04};
         static constexpr size_t signatureSize = sizeof(expectedSignature);
         static constexpr size_t tailSize = sizeof(expectedTail);
         u8 m_signature[signatureSize];

@@ -47,8 +47,7 @@ void Luac::Instruction::printArray(Lasm::OutputStream* stream, Array<Instruction
 }
 
 void Luac::Instruction::printArray(Lasm::OutputStream* stream, Instruction* instructions, size_t count) {
-    std::vector<size_t> labels;
-    int lb = 0;
+    std::vector<i64> jumpTargets;
     for (size_t i = 0; i < count; ++i) {
         // JMP FORLOOP FORPREP TFORLOOP
         Instruction inst = instructions[i];
@@ -56,35 +55,30 @@ void Luac::Instruction::printArray(Lasm::OutputStream* stream, Instruction* inst
             case JMP:
             case FORLOOP:
             case FORPREP:
-            case TFORLOOP:
-                lb = i + inst.GETARG_SBX() + 1;
-                if (lb < 0 || (size_t)lb >= count) {
+            case TFORLOOP: {
+                i64 target = static_cast<i64>(i) + inst.GETARG_SBX() + 1;
+                if (target < 0 || target >= static_cast<i64>(count)) {
                     break;
                 }
-                labels.push_back(lb);
+                jumpTargets.push_back(target);
                 break;
+            }
             default:
                 break;
         }
     }
-    std::sort(labels.begin(), labels.end());
-    labels.erase(std::unique(labels.begin(), labels.end()), labels.end());
-    size_t labels_len = labels.size();
-    size_t label_i = 1;
-    size_t label = 0;
-    if (labels_len > 0) {
-        label = labels[0];
-    }
+    std::sort(jumpTargets.begin(), jumpTargets.end());
+    jumpTargets.erase(std::unique(jumpTargets.begin(), jumpTargets.end()), jumpTargets.end());
+
+    size_t labelIndex = 0;
     stream->reserve(count * (80 + 2 * stream->m_indent));
     for (size_t i = 0; i < count; ++i) {
-        if (labels_len && i == label) {
+        if (labelIndex < jumpTargets.size() && i == static_cast<size_t>(jumpTargets[labelIndex])) {
             stream->write('\t', stream->m_indent);
             stream->write(":goto_");
-            stream->write((u32)label);
+            stream->write(static_cast<u32>(jumpTargets[labelIndex]));
             stream->write("\n");
-            if (label_i < labels_len) {
-                label = labels.at(label_i++);
-            }
+            ++labelIndex;
         }
         stream->write('\t', stream->m_indent);
         instructions[i].print(stream, count, i);
