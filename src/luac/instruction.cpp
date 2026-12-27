@@ -512,6 +512,7 @@ void Luac::Instruction::print(Lasm::OutputStream* s, size_t instCount, size_t pc
         }
     }
     if (unused) {
+        s->write(" ");
         s->writeHex(unused);
     }
 }
